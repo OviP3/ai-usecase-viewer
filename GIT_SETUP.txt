@@ -1,0 +1,62 @@
+=========================================
+GIT SETUP AND VERSION CONTROL GUIDE
+=========================================
+
+Your AI Use Cases Viewer application is ready to be added to Git version control!
+
+STEP 1: Install Git
+--------------------
+1. Go to: https://git-scm.com/download/win
+2. Download and install Git for Windows
+3. During installation, accept the default options
+4. Restart your terminal/command prompt after installation
+
+STEP 2: Configure Git (First time only)
+----------------------------------------
+Open a command prompt and run:
+
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+STEP 3: Initialize and Commit Your Project
+-------------------------------------------
+Navigate to the project folder and run:
+
+cd C:\Users\ovp\Desktop\ai-usecase-viewer
+git init
+git add .
+git commit -m "Initial commit: AI Use Cases Viewer application"
+
+STEP 4: Connect to Remote Repository (Optional)
+------------------------------------------------
+If you want to push to GitHub, GitLab, or Azure DevOps:
+
+# For GitHub:
+git remote add origin https://github.com/yourusername/ai-usecase-viewer.git
+git branch -M main
+git push -u origin main
+
+# For Azure DevOps:
+git remote add origin https://dev.azure.com/yourorg/yourproject/_git/ai-usecase-viewer
+git push -u origin main
+
+WHAT'S ALREADY PREPARED:
+------------------------
+✅ .gitignore file created (excludes Python cache, temp files, etc.)
+✅ All source code files ready to commit
+✅ README.md with full documentation
+✅ Excel data file included
+
+FILES IN YOUR PROJECT:
+----------------------
+- app.py (Flask backend)
+- templates/index.html (Frontend)
+- static/css/style.css (Styling)
+- static/js/app.js (JavaScript)
+- data/AI Use cases repository.xlsx (Your data)
+- requirements.txt (Python dependencies)
+- README.md (Documentation)
+- .gitignore (Git ignore rules)
+- install.bat, run.bat (Helper scripts)
+
+=========================================

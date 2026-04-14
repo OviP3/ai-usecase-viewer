@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Use Cases Viewer - Agile Environment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-brain"></i> AI Use Cases Viewer - Agile Environment
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- View Selector Tabs -->
+        <ul class="nav nav-tabs mb-4" id="viewTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles-view" 
+                        type="button" role="tab" aria-controls="roles-view" aria-selected="true">
+                    <i class="fas fa-users"></i> By Roles
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="meetings-tab" data-bs-toggle="tab" data-bs-target="#meetings-view" 
+                        type="button" role="tab" aria-controls="meetings-view" aria-selected="false">
+                    <i class="fas fa-calendar-alt"></i> By Meetings
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="all-tab" data-bs-toggle="tab" data-bs-target="#all-view" 
+                        type="button" role="tab" aria-controls="all-view" aria-selected="false">
+                    <i class="fas fa-list"></i> All Use Cases
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="viewTabContent">
+            <!-- Roles View -->
+            <div class="tab-pane fade show active" id="roles-view" role="tabpanel" aria-labelledby="roles-tab">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-filter"></i> Filter by Roles</h5>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <select id="roleSelector" class="form-select" multiple size="8">
+                                            <!-- Populated dynamically -->
+                                        </select>
+                                        <small class="text-muted">Hold Ctrl (Cmd on Mac) to select multiple roles</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button id="clearRoleSelection" class="btn btn-outline-secondary btn-sm mb-2 w-100">
+                                            <i class="fas fa-times"></i> Clear Selection
+                                        </button>
+                                        <button id="selectAllRoles" class="btn btn-outline-primary btn-sm w-100">
+                                            <i class="fas fa-check-double"></i> Select All
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="rolesResults" class="results-container">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Select one or more roles to view related use cases
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meetings View -->
+            <div class="tab-pane fade" id="meetings-view" role="tabpanel" aria-labelledby="meetings-tab">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-filter"></i> Filter by Meetings & Artifacts</h5>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <select id="meetingSelector" class="form-select" multiple size="8">
+                                            <!-- Populated dynamically -->
+                                        </select>
+                                        <small class="text-muted">Hold Ctrl (Cmd on Mac) to select multiple meetings</small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button id="clearMeetingSelection" class="btn btn-outline-secondary btn-sm mb-2 w-100">
+                                            <i class="fas fa-times"></i> Clear Selection
+                                        </button>
+                                        <button id="selectAllMeetings" class="btn btn-outline-primary btn-sm w-100">
+                                            <i class="fas fa-check-double"></i> Select All
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="meetingsResults" class="results-container">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Select one or more meetings to view related use cases
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Use Cases View -->
+            <div class="tab-pane fade" id="all-view" role="tabpanel" aria-labelledby="all-tab">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-search"></i> Search Use Cases</h5>
+                                <input type="text" id="searchInput" class="form-control" 
+                                       placeholder="Search by name, description, roles, meetings...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="allResults" class="results-container">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Card -->
+        <div class="card bg-light mt-4 mb-4">
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h3 id="totalUseCases" class="text-primary">0</h3>
+                        <p class="text-muted">Total Use Cases</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 id="displayedUseCases" class="text-success">0</h3>
+                        <p class="text-muted">Displayed Use Cases</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 id="totalRoles" class="text-info">0</h3>
+                        <p class="text-muted">Total Roles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="text-center mt-5" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Loading data...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

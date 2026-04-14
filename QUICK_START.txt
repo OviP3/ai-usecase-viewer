@@ -1,0 +1,52 @@
+=========================================
+AI USE CASES VIEWER - QUICK START GUIDE
+=========================================
+
+Step 1: Install Dependencies
+-----------------------------
+Double-click on: install.bat
+
+This will install:
+- Flask (web framework)
+- Pandas (data processing)
+- OpenPyXL (Excel file reading)
+
+Step 2: Run the Application
+----------------------------
+Double-click on: run.bat
+
+The application will start on: http://localhost:5000
+
+Step 3: Use the Application
+----------------------------
+Your browser will open automatically (or open manually).
+
+Three view modes are available:
+1. BY ROLES - Select one or more roles to filter use cases
+2. BY MEETINGS - Select one or more meetings to filter use cases
+3. ALL USE CASES - View all use cases with search functionality
+
+Features:
+- Click on any use case card to expand and see full details
+- Use Ctrl+Click to select multiple roles/meetings
+- Search functionality in "All Use Cases" tab
+- Statistics show total and displayed use cases
+
+Step 4: Update Data (Optional)
+-------------------------------
+To update use cases:
+1. Replace the file: data\AI Use cases repository.xlsx
+2. Keep the same filename and sheet structure
+3. Refresh the browser
+
+Troubleshooting:
+----------------
+If Python is not installed:
+- Download Python from: https://www.python.org/downloads/
+- Make sure to check "Add Python to PATH" during installation
+
+If port 5000 is already in use:
+- Open app.py in a text editor
+- Change the port number in the last line: app.run(port=5001)
+
+=========================================
